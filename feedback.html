@@ -1,0 +1,161 @@
+<!-- Student Portal - Feedback Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Student Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Share your feedback about Student Portal">
+</head>
+<body>
+    <!-- Header and Navigation Bar -->
+    <header>
+        <nav>
+            <!-- Responsive Navigation Bar -->
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="feedback.html" class="active">Feedback</a></li>
+                <li><a href="admin.html">Admin</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Feedback Hero Section -->
+        <section class="hero">
+            <h1>Your Voice Matters</h1>
+            <p>Help us improve the Student Portal by sharing your thoughts, suggestions, and experiences.</p>
+        </section>
+
+        <!-- Feedback Statistics -->
+        <section class="content-grid">
+            <div class="card text-center">
+                <h3 style="color: var(--success-color); font-size: 2rem;">2,450+</h3>
+                <p>Feedback Submissions</p>
+            </div>
+            <div class="card text-center">
+                <h3 style="color: var(--secondary-color); font-size: 2rem;">89%</h3>
+                <p>Positive Ratings</p>
+            </div>
+            <div class="card text-center">
+                <h3 style="color: var(--warning-color); font-size: 2rem;">156</h3>
+                <p>Features Implemented</p>
+            </div>
+        </section>
+
+        <!-- Feedback Form -->
+        <section class="form-container">
+            <h2 class="text-center mb-3">Share Your Feedback</h2>
+            
+            <form id="feedbackForm" action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Your Name (Optional)</label>
+                    <input type="text" id="name" name="name" 
+                           placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address (Optional)</label>
+                    <input type="email" id="email" name="email" 
+                           placeholder="your.email@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Feedback Category *</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="usability">Website Usability</option>
+                        <option value="features">Feature Request</option>
+                        <option value="bug">Bug Report</option>
+                        <option value="performance">Performance</option>
+                        <option value="design">Design & Layout</option>
+                        <option value="content">Content Quality</option>
+                        <option value="general">General Feedback</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="rating">Overall Rating *</label>
+                    <select id="rating" name="rating" required>
+                        <option value="">Rate your experience</option>
+                        <option value="5">Excellent (5 stars)</option>
+                        <option value="4">Good (4 stars)</option>
+                        <option value="3">Average (3 stars)</option>
+                        <option value="2">Poor (2 stars)</option>
+                        <option value="1">Very Poor (1 star)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="feedback">Your Feedback *</label>
+                    <textarea id="feedback" name="feedback" required 
+                              placeholder="Please share your thoughts, suggestions, or report any issues you've encountered..."
+                              rows="6"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="improvements">What would you like to see improved?</label>
+                    <textarea id="improvements" name="improvements" 
+                              placeholder="Any specific areas you think we could improve?"
+                              rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" id="followUp" name="followUp" 
+                               style="width: auto; margin: 0;">
+                        <span>I'm open to being contacted about this feedback</span>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary btn-block">Submit Feedback</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Recent Improvements -->
+        <section class="card">
+            <h2>Recent Improvements Based on Your Feedback</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile Optimization</h3>
+                    <p>Enhanced mobile experience based on user requests for better smartphone accessibility.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Faster Loading</h3>
+                    <p>Improved page load times by 40% after feedback about performance issues.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Better Design</h3>
+                    <p>Updated color scheme and layout for improved readability and user experience.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Thank You Message -->
+        <section class="card text-center">
+            <h2>Thank You!</h2>
+            <p>Your feedback helps us create a better experience for all students. Every suggestion is carefully reviewed by our development team.</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <!-- Footer Content -->
+        <p>&copy; 2025 Student Portal. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!-- Student Portal - Profile Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Student Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Manage your student profile and account settings">
+</head>
+<body>
+    <!-- Header and Navigation Bar -->
+    <header>
+        <nav>
+            <!-- Responsive Navigation Bar -->
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="admin.html">Admin</a></li>
+                <li><a href="profile.html" class="active">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Profile Hero Section -->
+        <section class="hero">
+            <h1>Student Profile</h1>
+            <p>Manage your personal information, academic details, and account preferences.</p>
+        </section>
+
+        <!-- Profile Overview -->
+        <section class="content-grid">
+            <div class="card text-center">
+                <div style="width: 120px; height: 120px; border-radius: 50%; background: var(--secondary-color); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 3rem;">
+                    👨‍🎓
+                </div>
+                <h3>John Smith</h3>
+                <p>Computer Science Student</p>
+                <p><strong>Student ID:</strong> STU2024001</p>
+            </div>
+            
+            <div class="card">
+                <h3>Academic Progress</h3>
+                <div style="margin-bottom: 1rem;">
+                    <p><strong>Current GPA:</strong> 3.8/4.0</p>
+                    <p><strong>Credits Completed:</strong> 87/120</p>
+                    <p><strong>Academic Year:</strong> Senior (4th Year)</p>
+                    <p><strong>Expected Graduation:</strong> May 2025</p>
+                </div>
+                <button class="btn btn-primary">View Transcript</button>
+            </div>
+            
+            <div class="card">
+                <h3>Quick Stats</h3>
+                <div style="text-align: center;">
+                    <div style="margin-bottom: 1rem;">
+                        <h4 style="color: var(--secondary-color); font-size: 1.5rem;">5</h4>
+                        <p>Active Courses</p>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <h4 style="color: var(--success-color); font-size: 1.5rem;">12</h4>
+                        <p>Assignments Due</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--warning-color); font-size: 1.5rem;">3</h4>
+                        <p>Events Registered</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Management Tabs -->
+        <section class="card">
+            <h2>Profile Management</h2>
+            
+            <!-- Personal Information Form -->
+            <div style="margin-top: 2rem;">
+                <h3 style="color: var(--primary-color); border-bottom: 2px solid var(--light-gray); padding-bottom: 0.5rem;">Personal Information</h3>
+                
+                <form style="margin-top: 1.5rem;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName" value="John">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" value="Smith">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" value="john.smith@studentportal.edu">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" value="+1 (555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label for="dateOfBirth">Date of Birth</label>
+                            <input type="date" id="dateOfBirth" name="dateOfBirth" value="2002-03-15">
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <textarea id="address" name="address" rows="2">123 University Ave, College Town, ST 12345</textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Update Personal Info</button>
+                </form>
+            </div>
+
+            <!-- Academic Information -->
+            <div style="margin-top: 3rem;">
+                <h3 style="color: var(--primary-color); border-bottom: 2px solid var(--light-gray); padding-bottom: 0.5rem;">Academic Information</h3>
+                
+                <form style="margin-top: 1.5rem;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                        <div class="form-group">
+                            <label for="studentId">Student ID</label>
+                            <input type="text" id="studentId" name="studentId" value="STU2024001" readonly style="background-color: var(--light-gray);">
+                        </div>
+                        <div class="form-group">
+                            <label for="program">Academic Program</label>
+                            <select id="program" name="program">
+                                <option value="computer-science" selected>Computer Science</option>
+                                <option value="business-admin">Business Administration</option>
+                                <option value="engineering">Engineering</option>
+                                <option value="psychology">Psychology</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="year">Academic Year</label>
+                            <select id="year" name="year">
+                                <option value="1">First Year</option>
+                                <option value="2">Second Year</option>
+                                <option value="3">Third Year</option>
+                                <option value="4" selected>Fourth Year</option>
+                                <option value="graduate">Graduate</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="advisor">Academic Advisor</label>
+                            <input type="text" id="advisor" name="advisor" value="Dr. Jane Wilson">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success" style="margin-top: 1rem;">Update Academic Info</button>
+                </form>
+            </div>
+
+            <!-- Account Settings -->
+            <div style="margin-top: 3rem;">
+                <h3 style="color: var(--primary-color); border-bottom: 2px solid var(--light-gray); padding-bottom: 0.5rem;">Account Settings</h3>
+                
+                <div style="margin-top: 1.5rem;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                        <div>
+                            <h4>Password & Security</h4>
+                            <button class="btn btn-warning" style="margin-bottom: 0.5rem; width: 100%;">Change Password</button>
+                            <button class="btn" style="width: 100%;">Two-Factor Authentication</button>
+                        </div>
+                        <div>
+                            <h4>Notifications</h4>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <input type="checkbox" checked style="width: auto; margin: 0;">
+                                <span>Email notifications</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <input type="checkbox" checked style="width: auto; margin: 0;">
+                                <span>SMS notifications</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" style="width: auto; margin: 0;">
+                                <span>Marketing emails</span>
+                            </label>
+                        </div>
+                        <div>
+                            <h4>Privacy</h4>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <input type="checkbox" checked style="width: auto; margin: 0;">
+                                <span>Public profile</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <input type="checkbox" style="width: auto; margin: 0;">
+                                <span>Show in directory</span>
+                            </label>
+                            <button class="btn btn-danger" style="margin-top: 1rem;">Delete Account</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="card">
+            <h2>Recent Activity</h2>
+            <div style="margin-top: 1rem;">
+                <div style="border-left: 3px solid var(--secondary-color); padding-left: 1rem; margin-bottom: 1rem;">
+                    <h4>Assignment Submitted</h4>
+                    <p style="color: var(--text-light); margin: 0;">Web Development Project - 2 hours ago</p>
+                </div>
+                <div style="border-left: 3px solid var(--success-color); padding-left: 1rem; margin-bottom: 1rem;">
+                    <h4>Event Registration</h4>
+                    <p style="color: var(--text-light); margin: 0;">Registered for Tech Workshop - 1 day ago</p>
+                </div>
+                <div style="border-left: 3px solid var(--warning-color); padding-left: 1rem;">
+                    <h4>Grade Posted</h4>
+                    <p style="color: var(--text-light); margin: 0;">Database Management Quiz: A- - 3 days ago</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <!-- Footer Content -->
+        <p>&copy; 2025 Student Portal. All rights reserved.</p>
+    </footer>
+</body>
+</html>

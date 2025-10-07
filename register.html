@@ -1,0 +1,233 @@
+<!-- Student Portal - Registration Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Student Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Create your Student Portal account to access all features">
+</head>
+<body>
+    <!-- Header and Navigation Bar -->
+    <header>
+        <nav>
+            <!-- Responsive Navigation Bar -->
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html" class="active">Register</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="admin.html">Admin</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Registration Hero Section -->
+        <section class="hero">
+            <h1>Create Your Account</h1>
+            <p>Join our community of learners and unlock access to comprehensive academic resources and tools.</p>
+        </section>
+
+        <!-- Registration Form -->
+        <section class="form-container">
+            <h2 class="text-center mb-3">Student Registration</h2>
+            
+            <form id="registrationForm" action="#" method="POST">
+                <!-- Personal Information -->
+                <fieldset>
+                    <legend style="color: var(--primary-color); font-weight: 600; margin-bottom: 1rem;">Personal Information</legend>
+                    
+                    <div class="form-group">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" name="firstName" required 
+                               placeholder="Enter your first name"
+                               pattern="[A-Za-z]{2,50}"
+                               title="First name should contain only letters (2-50 characters)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" name="lastName" required 
+                               placeholder="Enter your last name"
+                               pattern="[A-Za-z]{2,50}"
+                               title="Last name should contain only letters (2-50 characters)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dateOfBirth">Date of Birth *</label>
+                        <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender">
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                            <option value="prefer-not-to-say">Prefer not to say</option>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <!-- Contact Information -->
+                <fieldset style="margin-top: 2rem;">
+                    <legend style="color: var(--primary-color); font-weight: 600; margin-bottom: 1rem;">Contact Information</legend>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required 
+                               placeholder="your.email@example.com"
+                               title="Please enter a valid email address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" 
+                               placeholder="+1 (555) 123-4567"
+                               pattern="[\+]?[0-9\s\-\(\)]{10,}"
+                               title="Please enter a valid phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" name="address" 
+                                  placeholder="Enter your full address"
+                                  rows="3"></textarea>
+                    </div>
+                </fieldset>
+
+                <!-- Academic Information -->
+                <fieldset style="margin-top: 2rem;">
+                    <legend style="color: var(--primary-color); font-weight: 600; margin-bottom: 1rem;">Academic Information</legend>
+                    
+                    <div class="form-group">
+                        <label for="studentId">Student ID *</label>
+                        <input type="text" id="studentId" name="studentId" required 
+                               placeholder="e.g., STU2024001"
+                               pattern="[A-Z0-9]{6,12}"
+                               title="Student ID should be 6-12 characters (letters and numbers)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="program">Academic Program *</label>
+                        <select id="program" name="program" required>
+                            <option value="">Select your program</option>
+                            <option value="computer-science">Computer Science</option>
+                            <option value="business-admin">Business Administration</option>
+                            <option value="engineering">Engineering</option>
+                            <option value="psychology">Psychology</option>
+                            <option value="biology">Biology</option>
+                            <option value="mathematics">Mathematics</option>
+                            <option value="english">English Literature</option>
+                            <option value="history">History</option>
+                            <option value="art">Fine Arts</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">Academic Year *</label>
+                        <select id="year" name="year" required>
+                            <option value="">Select year</option>
+                            <option value="1">First Year</option>
+                            <option value="2">Second Year</option>
+                            <option value="3">Third Year</option>
+                            <option value="4">Fourth Year</option>
+                            <option value="graduate">Graduate</option>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <!-- Account Security -->
+                <fieldset style="margin-top: 2rem;">
+                    <legend style="color: var(--primary-color); font-weight: 600; margin-bottom: 1rem;">Account Security</legend>
+                    
+                    <div class="form-group">
+                        <label for="username">Username *</label>
+                        <input type="text" id="username" name="username" required 
+                               placeholder="Choose a unique username"
+                               pattern="[A-Za-z0-9_]{3,20}"
+                               title="Username should be 3-20 characters (letters, numbers, underscore)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" required 
+                               placeholder="Create a strong password"
+                               pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}"
+                               title="Password must be at least 8 characters with uppercase, lowercase, number, and special character">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password *</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required 
+                               placeholder="Re-enter your password">
+                    </div>
+                </fieldset>
+
+                <!-- Terms and Conditions -->
+                <div class="form-group" style="margin-top: 2rem;">
+                    <label style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" id="terms" name="terms" required 
+                               style="width: auto; margin: 0;">
+                        <span>I agree to the <a href="#" style="color: var(--secondary-color);">Terms of Service</a> and <a href="#" style="color: var(--secondary-color);">Privacy Policy</a> *</span>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" id="newsletter" name="newsletter" 
+                               style="width: auto; margin: 0;">
+                        <span>I would like to receive updates and newsletters</span>
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                </div>
+
+                <!-- Login Link -->
+                <div class="text-center mt-3">
+                    <p>Already have an account? <a href="login.html" style="color: var(--secondary-color); text-decoration: none; font-weight: 500;">Login here</a></p>
+                </div>
+            </form>
+        </section>
+
+        <!-- Additional Information -->
+        <section class="card">
+            <h3>Why Register with Us?</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h4>Secure Platform</h4>
+                    <p>Your data is protected with industry-standard security measures.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h4>Mobile Access</h4>
+                    <p>Access your account from any device, anywhere, anytime.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h4>Academic Excellence</h4>
+                    <p>Tools and resources designed to support your academic success.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <!-- Footer Wireframe -->
+        <p>&copy; 2025 Student Portal. All rights reserved.</p>
+    </footer>
+</body>
+</html>

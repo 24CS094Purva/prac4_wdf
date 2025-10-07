@@ -1,0 +1,140 @@
+<!-- Student Portal - Contact Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Student Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Contact Student Portal support team">
+</head>
+<body>
+    <!-- Header and Navigation Bar -->
+    <header>
+        <nav>
+            <!-- Responsive Navigation Bar -->
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="admin.html">Admin</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Contact Hero Section -->
+        <section class="hero">
+            <h1>Get In Touch</h1>
+            <p>We're here to help! Reach out to our support team for any questions or assistance you may need.</p>
+        </section>
+
+        <!-- Contact Information -->
+        <section class="content-grid">
+            <div class="card text-center">
+                <div class="feature-icon">📞</div>
+                <h3>Phone Support</h3>
+                <p><strong>+1 (555) 123-4567</strong></p>
+                <p>Mon-Fri: 8:00 AM - 6:00 PM</p>
+            </div>
+            <div class="card text-center">
+                <div class="feature-icon">📧</div>
+                <h3>Email Support</h3>
+                <p><strong>support@studentportal.edu</strong></p>
+                <p>24/7 Response within 24 hours</p>
+            </div>
+            <div class="card text-center">
+                <div class="feature-icon">📍</div>
+                <h3>Visit Us</h3>
+                <p><strong>123 University Ave</strong></p>
+                <p>Student Services Building, Room 101</p>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section class="form-container">
+            <h2 class="text-center mb-3">Send us a Message</h2>
+            
+            <form id="contactForm" action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required 
+                           placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required 
+                           placeholder="your.email@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject *</label>
+                    <select id="subject" name="subject" required>
+                        <option value="">Select a subject</option>
+                        <option value="technical">Technical Support</option>
+                        <option value="account">Account Issues</option>
+                        <option value="billing">Billing Questions</option>
+                        <option value="feature">Feature Request</option>
+                        <option value="general">General Inquiry</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="priority">Priority Level</label>
+                    <select id="priority" name="priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                        <option value="urgent">Urgent</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required 
+                              placeholder="Please describe your question or issue in detail..."
+                              rows="5"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="card">
+            <h2>Frequently Asked Questions</h2>
+            <div class="content-grid">
+                <div>
+                    <h3>How do I reset my password?</h3>
+                    <p>Click the "Forgot Password" link on the login page and follow the instructions sent to your email.</p>
+                </div>
+                <div>
+                    <h3>How do I update my profile information?</h3>
+                    <p>Log in to your account and navigate to the Profile page where you can edit your personal information.</p>
+                </div>
+                <div>
+                    <h3>Who can I contact for technical issues?</h3>
+                    <p>Use the contact form above or email our technical support team at support@studentportal.edu</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <!-- Footer Content -->
+        <p>&copy; 2025 Student Portal. All rights reserved.</p>
+    </footer>
+</body>
+</html>

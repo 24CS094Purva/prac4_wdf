@@ -1,0 +1,157 @@
+<!-- Student Portal - Admin Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Student Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Admin panel for Student Portal management">
+</head>
+<body>
+    <!-- Header and Navigation Bar -->
+    <header>
+        <nav>
+            <!-- Responsive Navigation Bar -->
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="admin.html" class="active">Admin</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Admin Hero Section -->
+        <section class="hero">
+            <h1>Admin Dashboard</h1>
+            <p>Manage users, content, and system settings for the Student Portal platform.</p>
+        </section>
+
+        <!-- Admin Stats -->
+        <section class="content-grid">
+            <div class="card text-center">
+                <h3 style="color: var(--secondary-color); font-size: 2rem;">10,247</h3>
+                <p>Total Users</p>
+            </div>
+            <div class="card text-center">
+                <h3 style="color: var(--success-color); font-size: 2rem;">8,934</h3>
+                <p>Active Students</p>
+            </div>
+            <div class="card text-center">
+                <h3 style="color: var(--warning-color); font-size: 2rem;">523</h3>
+                <p>Faculty Members</p>
+            </div>
+            <div class="card text-center">
+                <h3 style="color: var(--accent-color); font-size: 2rem;">156</h3>
+                <p>Pending Approvals</p>
+            </div>
+        </section>
+
+        <!-- Admin Tools -->
+        <section class="features-grid">
+            <div class="card">
+                <h3>👥 User Management</h3>
+                <p>Manage student and faculty accounts, permissions, and access levels.</p>
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-primary" style="margin-right: 0.5rem;">View Users</button>
+                    <button class="btn btn-success">Add User</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>📊 Analytics</h3>
+                <p>View detailed analytics and reports on platform usage and performance.</p>
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-primary" style="margin-right: 0.5rem;">View Reports</button>
+                    <button class="btn">Export Data</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>📝 Content Management</h3>
+                <p>Manage announcements, events, and educational content across the platform.</p>
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-primary" style="margin-right: 0.5rem;">Manage Content</button>
+                    <button class="btn btn-success">Add Content</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>⚙️ System Settings</h3>
+                <p>Configure system preferences, security settings, and platform features.</p>
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-primary" style="margin-right: 0.5rem;">Settings</button>
+                    <button class="btn btn-warning">Maintenance</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>📬 Messages & Feedback</h3>
+                <p>Review user feedback, support tickets, and system notifications.</p>
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-primary" style="margin-right: 0.5rem;">View Messages</button>
+                    <button class="btn btn-danger">Urgent (12)</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>🛡️ Security</h3>
+                <p>Monitor security logs, manage access controls, and review audit trails.</p>
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-primary" style="margin-right: 0.5rem;">Security Logs</button>
+                    <button class="btn btn-warning">Alerts (3)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="card">
+            <h2>Recent Administrative Activity</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div style="border-left: 3px solid var(--secondary-color); padding-left: 1rem; margin-bottom: 1rem;">
+                    <h4>New User Registration</h4>
+                    <p style="color: var(--text-light); margin: 0;">John Smith registered as a new student - 2 hours ago</p>
+                </div>
+                <div style="border-left: 3px solid var(--success-color); padding-left: 1rem; margin-bottom: 1rem;">
+                    <h4>Event Created</h4>
+                    <p style="color: var(--text-light); margin: 0;">Tech Workshop event added to calendar - 4 hours ago</p>
+                </div>
+                <div style="border-left: 3px solid var(--warning-color); padding-left: 1rem; margin-bottom: 1rem;">
+                    <h4>System Update</h4>
+                    <p style="color: var(--text-light); margin: 0;">Platform updated to version 2.1.3 - 1 day ago</p>
+                </div>
+                <div style="border-left: 3px solid var(--accent-color); padding-left: 1rem;">
+                    <h4>Security Alert</h4>
+                    <p style="color: var(--text-light); margin: 0;">Multiple failed login attempts detected - 2 days ago</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="card text-center">
+            <h2>Quick Actions</h2>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem;">
+                <button class="btn btn-primary">Send Announcement</button>
+                <button class="btn btn-success">Create Event</button>
+                <button class="btn btn-warning">System Backup</button>
+                <button class="btn btn-danger">Emergency Alert</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <!-- Footer Content -->
+        <p>&copy; 2025 Student Portal. All rights reserved.</p>
+    </footer>
+</body>
+</html>

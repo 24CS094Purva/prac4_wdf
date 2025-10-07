@@ -1,0 +1,98 @@
+<!-- Student Portal - Dashboard Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Student Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Student Dashboard - Manage your academic life">
+</head>
+<body>
+    <!-- Header and Navigation Bar -->
+    <header>
+        <nav>
+            <!-- Responsive Navigation Bar -->
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="admin.html">Admin</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Dashboard Welcome -->
+        <section class="hero">
+            <h1>Welcome Back, Student!</h1>
+            <p>Here's your academic overview and quick access to important features.</p>
+        </section>
+
+        <!-- Quick Stats -->
+        <section class="content-grid">
+            <div class="card text-center">
+                <h3 style="color: var(--secondary-color); font-size: 2rem;">5</h3>
+                <p>Active Courses</p>
+            </div>
+            <div class="card text-center">
+                <h3 style="color: var(--success-color); font-size: 2rem;">3.8</h3>
+                <p>Current GPA</p>
+            </div>
+            <div class="card text-center">
+                <h3 style="color: var(--warning-color); font-size: 2rem;">12</h3>
+                <p>Pending Assignments</p>
+            </div>
+            <div class="card text-center">
+                <h3 style="color: var(--accent-color); font-size: 2rem;">2</h3>
+                <p>Upcoming Exams</p>
+            </div>
+        </section>
+
+        <!-- Dashboard Widgets -->
+        <section class="features-grid">
+            <div class="card">
+                <h3>Recent Courses</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--light-gray);">📚 Web Development Fundamentals</li>
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--light-gray);">💻 Database Management</li>
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--light-gray);">🎨 User Interface Design</li>
+                    <li style="padding: 0.5rem 0;">📊 Data Structures</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>Upcoming Deadlines</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--light-gray);">📝 Assignment 3 - Oct 15</li>
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--light-gray);">📚 Midterm Exam - Oct 20</li>
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--light-gray);">🎯 Project Proposal - Oct 25</li>
+                    <li style="padding: 0.5rem 0;">📋 Final Report - Nov 1</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>Quick Actions</h3>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <a href="profile.html" class="btn btn-primary">View Profile</a>
+                    <a href="events.html" class="btn btn-success">Check Events</a>
+                    <a href="contact.html" class="btn">Contact Support</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <!-- Footer Content -->
+        <p>&copy; 2025 Student Portal. All rights reserved.</p>
+    </footer>
+</body>
+</html>

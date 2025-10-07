@@ -1,0 +1,933 @@
+<!-- Student Portal - Home Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Student Portal - Your gateway to academic success">
+    <style>
+        /* Additional Interactive Styles */
+        .slider-section {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .slider-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .slide {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 2rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .slide:hover .slide-content {
+            transform: translateY(0);
+        }
+
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .slider-nav:hover {
+            background: var(--white);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-nav.prev { left: 15px; }
+        .slider-nav.next { right: 15px; }
+
+        .slider-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: var(--secondary-color);
+            transform: scale(1.2);
+        }
+
+        /* FAQ Styles */
+        .faq-section {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 1rem;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 1.5rem 0;
+            background: none;
+            border: none;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            color: var(--secondary-color);
+        }
+
+        .faq-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 0 1.5rem 0;
+        }
+
+        .faq-answer p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: scale(0.8) translateY(-50px);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.3s ease;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .modal-close:hover {
+            color: var(--accent-color);
+            background: var(--light-gray);
+        }
+
+        .modal-body {
+            color: var(--text-dark);
+        }
+
+        .modal-footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--light-gray);
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        /* Enhanced Feature Cards */
+        .feature-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--secondary-color);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Animation Classes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 0.6s ease forwards;
+        }
+
+        /* Responsive Enhancements */
+        @media (max-width: 768px) {
+            .slider-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .slider-nav.prev { left: 10px; }
+            .slider-nav.next { right: 10px; }
+
+            .slide img {
+                height: 250px;
+            }
+
+            .slide-content {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header and Navigation Bar -->
+    <header>
+        <nav>
+            <!-- Responsive Navigation Bar -->
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="admin.html">Admin</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Welcome to Student Portal</h1>
+            <p>Your comprehensive platform for academic success, course management, and student life. Connect, learn, and grow with our integrated student services.</p>
+        </section>
+
+        <!-- Features Grid -->
+        <section class="features-grid">
+            <div class="feature-card" onclick="openModal('coursesModal')">
+                <div class="feature-icon">📚</div>
+                <h3>Course Management</h3>
+                <p>Access your courses, assignments, and grades all in one place.</p>
+            </div>
+            <div class="feature-card" onclick="openModal('eventsModal')">
+                <div class="feature-icon">📅</div>
+                <h3>Event Calendar</h3>
+                <p>Stay updated with campus events, deadlines, and important dates.</p>
+            </div>
+            <div class="feature-card" onclick="openModal('communityModal')">
+                <div class="feature-icon">👥</div>
+                <h3>Student Community</h3>
+                <p>Connect with fellow students and participate in discussions.</p>
+            </div>
+            <div class="feature-card" onclick="openModal('progressModal')">
+                <div class="feature-icon">📊</div>
+                <h3>Progress Tracking</h3>
+                <p>Monitor your academic progress with detailed analytics.</p>
+            </div>
+            <div class="feature-card" onclick="openModal('supportModal')">
+                <div class="feature-icon">💬</div>
+                <h3>Support Center</h3>
+                <p>Get help from our dedicated student support team.</p>
+            </div>
+            <div class="feature-card" onclick="openModal('notificationsModal')">
+                <div class="feature-icon">🔔</div>
+                <h3>Notifications</h3>
+                <p>Receive important updates and reminders instantly.</p>
+            </div>
+        </section>
+
+        <!-- Image Slider Section -->
+        <section class="slider-section">
+            <h2 class="text-center" style="margin-bottom: 2rem; color: var(--primary-color);">Campus Life Gallery</h2>
+            <div class="slider-container">
+                <div class="slider" id="imageSlider">
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&h=400&fit=crop" alt="Campus Library">
+                        <div class="slide-content">
+                            <h3>Modern Library</h3>
+                            <p>State-of-the-art library with digital resources and study spaces.</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&h=400&fit=crop" alt="Lecture Hall">
+                        <div class="slide-content">
+                            <h3>Interactive Classrooms</h3>
+                            <p>Technology-enhanced learning environments for better education.</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop" alt="Student Life">
+                        <div class="slide-content">
+                            <h3>Vibrant Campus Life</h3>
+                            <p>Active student community with diverse activities and events.</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=800&h=400&fit=crop" alt="Research Lab">
+                        <div class="slide-content">
+                            <h3>Research Facilities</h3>
+                            <p>Advanced laboratories for cutting-edge research and innovation.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-nav prev" onclick="changeSlide(-1)">‹</button>
+                <button class="slider-nav next" onclick="changeSlide(1)">›</button>
+            </div>
+            <div class="slider-indicators" id="sliderIndicators"></div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <h2 class="text-center" style="margin-bottom: 2rem; color: var(--primary-color);">Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>How do I access my student dashboard?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>You can access your student dashboard by clicking the "Login" button and entering your student credentials. Once logged in, you'll have access to all your courses, grades, schedules, and personal information.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>Can I register for courses online?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes! Our online registration system allows you to browse available courses, check prerequisites, and register for classes during the designated registration periods. The system will automatically check for schedule conflicts.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>How do I reset my password?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Click on the "Forgot Password" link on the login page, enter your student email address, and follow the instructions sent to your email to create a new password securely.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>Is there mobile app support?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes! Our platform is fully responsive and works on all devices. We also have dedicated mobile apps available for iOS and Android with push notifications and offline access to key features.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>How do I contact technical support?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Technical support is available 24/7 through our help desk. You can reach us via live chat, email at support@studentportal.edu, or phone at 1-800-STUDENT. We typically respond within 2 hours.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="content-grid">
+            <div class="card">
+                <h3>Quick Registration</h3>
+                <p>New to our portal? Create your account and get started with your academic journey.</p>
+                <a href="register.html" class="btn btn-primary">Register Now</a>
+            </div>
+            <div class="card">
+                <h3>Student Login</h3>
+                <p>Access your personalized dashboard and manage your academic life efficiently.</p>
+                <a href="login.html" class="btn btn-success">Login</a>
+            </div>
+            <div class="card">
+                <h3>Learn More</h3>
+                <p>Discover how our platform can enhance your educational experience.</p>
+                <a href="about.html" class="btn">About Us</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Templates -->
+    <!-- Courses Modal -->
+    <div class="modal-overlay" id="coursesModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">📚 Course Management</h2>
+                <button class="modal-close" onclick="closeModal('coursesModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <p>Our comprehensive course management system includes:</p>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li>Easy course registration and schedule planning</li>
+                    <li>Digital syllabus and course materials</li>
+                    <li>Assignment submission and tracking</li>
+                    <li>Discussion forums and collaboration tools</li>
+                    <li>Video lectures and recorded content</li>
+                    <li>Progress tracking and performance analytics</li>
+                </ul>
+                <p>Everything you need for academic success in one place!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal('coursesModal')">Explore Courses</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Events Modal -->
+    <div class="modal-overlay" id="eventsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">📅 Event Calendar</h2>
+                <button class="modal-close" onclick="closeModal('eventsModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <p>Stay connected with campus life through our interactive event calendar:</p>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li>Academic deadlines and exam schedules</li>
+                    <li>Campus events and activities</li>
+                    <li>Club meetings and social gatherings</li>
+                    <li>Career fairs and networking events</li>
+                    <li>Sports events and competitions</li>
+                    <li>Personal calendar integration</li>
+                </ul>
+                <p>Never miss an important date again!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal('eventsModal')">View Calendar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Community Modal -->
+    <div class="modal-overlay" id="communityModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">👥 Student Community</h2>
+                <button class="modal-close" onclick="closeModal('communityModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <p>Connect and collaborate with fellow students:</p>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li>Discussion forums by subject and interest</li>
+                    <li>Study group formation and management</li>
+                    <li>Peer tutoring and mentorship programs</li>
+                    <li>Social events and meetup coordination</li>
+                    <li>Student organization directories</li>
+                    <li>Collaborative project workspaces</li>
+                </ul>
+                <p>Build lasting connections and enhance your learning experience!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal('communityModal')">Join Community</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Modal -->
+    <div class="modal-overlay" id="progressModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">📊 Progress Tracking</h2>
+                <button class="modal-close" onclick="closeModal('progressModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <p>Monitor your academic journey with detailed analytics:</p>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li>Real-time GPA calculation and trends</li>
+                    <li>Course completion and credit tracking</li>
+                    <li>Assignment and exam performance analysis</li>
+                    <li>Graduation requirements progress</li>
+                    <li>Comparative performance metrics</li>
+                    <li>Goal setting and achievement tracking</li>
+                </ul>
+                <p>Stay on track with data-driven insights!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal('progressModal')">View Progress</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Support Modal -->
+    <div class="modal-overlay" id="supportModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">💬 Support Center</h2>
+                <button class="modal-close" onclick="closeModal('supportModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <p>Get help when you need it most:</p>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li>24/7 live chat support</li>
+                    <li>Academic advising and counseling</li>
+                    <li>Technical troubleshooting</li>
+                    <li>Financial aid assistance</li>
+                    <li>Career guidance and job placement</li>
+                    <li>Mental health and wellness resources</li>
+                </ul>
+                <p>Our dedicated team is here to support your success!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal('supportModal')">Get Support</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div class="modal-overlay" id="notificationsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">🔔 Notifications</h2>
+                <button class="modal-close" onclick="closeModal('notificationsModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <p>Stay informed with intelligent notifications:</p>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li>Assignment due date reminders</li>
+                    <li>Grade release notifications</li>
+                    <li>Campus emergency alerts</li>
+                    <li>Event and deadline notifications</li>
+                    <li>Administrative announcements</li>
+                    <li>Customizable notification preferences</li>
+                </ul>
+                <p>Never miss important updates with our smart notification system!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal('notificationsModal')">Manage Notifications</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <!-- Footer Content -->
+        <p>&copy; 2025 Student Portal. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const imageSlider = document.getElementById('imageSlider');
+        const sliderIndicators = document.getElementById('sliderIndicators');
+
+        // Slider Variables
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let slideInterval;
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSlider();
+            initializeFAQ();
+            initializeAnimations();
+            startAutoSlider();
+        });
+
+        // Image Slider Functions
+        function initializeSlider() {
+            // Create indicators
+            for (let i = 0; i < totalSlides; i++) {
+                const indicator = document.createElement('div');
+                indicator.className = `indicator ${i === 0 ? 'active' : ''}`;
+                indicator.addEventListener('click', () => goToSlide(i));
+                sliderIndicators.appendChild(indicator);
+            }
+
+            // Add touch/swipe support
+            let startX = 0;
+            let endX = 0;
+
+            imageSlider.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+            });
+
+            imageSlider.addEventListener('touchend', (e) => {
+                endX = e.changedTouches[0].clientX;
+                handleSwipe();
+            });
+
+            function handleSwipe() {
+                const diff = startX - endX;
+                if (Math.abs(diff) > 50) { // Minimum swipe distance
+                    if (diff > 0) {
+                        changeSlide(1); // Swipe left - next slide
+                    } else {
+                        changeSlide(-1); // Swipe right - previous slide
+                    }
+                }
+            }
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            
+            if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            } else if (currentSlide < 0) {
+                currentSlide = totalSlides - 1;
+            }
+            
+            updateSlider();
+        }
+
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            updateSlider();
+        }
+
+        function updateSlider() {
+            const translateX = -currentSlide * 100;
+            imageSlider.style.transform = `translateX(${translateX}%)`;
+            
+            // Update indicators
+            document.querySelectorAll('.indicator').forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function startAutoSlider() {
+            slideInterval = setInterval(() => {
+                changeSlide(1);
+            }, 4000); // Change slide every 4 seconds
+        }
+
+        function stopAutoSlider() {
+            clearInterval(slideInterval);
+        }
+
+        // Pause auto-slider on hover
+        if (document.querySelector('.slider-container')) {
+            document.querySelector('.slider-container').addEventListener('mouseenter', stopAutoSlider);
+            document.querySelector('.slider-container').addEventListener('mouseleave', startAutoSlider);
+        }
+
+        // FAQ Functions
+        function initializeFAQ() {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const faqItem = this.parentNode;
+                    const isActive = faqItem.classList.contains('active');
+                    
+                    // Close all FAQ items
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    // Open clicked item if it wasn't active
+                    if (!isActive) {
+                        faqItem.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+                
+                // Add escape key listener
+                document.addEventListener('keydown', handleEscapeKey);
+                
+                // Add click outside to close
+                modal.addEventListener('click', handleOutsideClick);
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto'; // Restore scrolling
+                
+                // Remove event listeners
+                document.removeEventListener('keydown', handleEscapeKey);
+                modal.removeEventListener('click', handleOutsideClick);
+            }
+        }
+
+        function handleEscapeKey(e) {
+            if (e.key === 'Escape') {
+                const activeModal = document.querySelector('.modal-overlay.active');
+                if (activeModal) {
+                    closeModal(activeModal.id);
+                }
+            }
+        }
+
+        function handleOutsideClick(e) {
+            if (e.target.classList.contains('modal-overlay')) {
+                closeModal(e.target.id);
+            }
+        }
+
+        // Animation Functions
+        function initializeAnimations() {
+            // Intersection Observer for scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe elements for animation
+            document.querySelectorAll('.feature-card, .faq-item, .card').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Enhanced feature card interactions
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+            });
+        }
+
+        // Keyboard navigation for accessibility
+        document.addEventListener('keydown', (e) => {
+            // Arrow key navigation for slider
+            if (e.key === 'ArrowLeft' && document.activeElement.closest('.slider-container')) {
+                e.preventDefault();
+                changeSlide(-1);
+            } else if (e.key === 'ArrowRight' && document.activeElement.closest('.slider-container')) {
+                e.preventDefault();
+                changeSlide(1);
+            }
+        });
+
+        // Add ripple effect to buttons
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('btn')) {
+                createRippleEffect(e);
+            }
+        });
+
+        function createRippleEffect(e) {
+            const button = e.target;
+            const rect = button.getBoundingClientRect();
+            const ripple = document.createElement('span');
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+
+            ripple.style.cssText = `
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.3);
+                transform: scale(0);
+                animation: ripple 0.6s linear;
+                left: ${x}px;
+                top: ${y}px;
+                width: ${size}px;
+                height: ${size}px;
+                pointer-events: none;
+            `;
+
+            button.style.position = 'relative';
+            button.style.overflow = 'hidden';
+            button.appendChild(ripple);
+
+            // Remove ripple after animation
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        }
+
+        // Add CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Performance optimization
+        window.addEventListener('load', () => {
+            const loadTime = performance.now();
+            console.log(`Interactive features loaded in ${loadTime.toFixed(2)}ms`);
+        });
+    </script>
+</body>
+</html>
